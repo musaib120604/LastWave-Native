@@ -164,10 +164,28 @@ int32_t lw_usb_attach_kernel_driver(int32_t fd, int32_t interface_num);
 int32_t lw_usb_reset(int32_t fd);
 #endif
 
+/* ── DspMath ───────────────────────────────────────────────────────────── */
+float lw_amplitude_to_dbfs(float linear);
+double lw_db_to_gain(double gain_db);
+double lw_gain_to_db(double gain);
+
+/* ── lastwave_media ────────────────────────────────────────────────────── */
+bool lw_media_mp4_is_encrypted(const char* path);
+bool lw_media_mp4_flac_remux(const char* input_path, const char* output_path);
+int32_t lw_media_opus_packet_samples(const uint8_t* packet, size_t len);
+uint32_t lw_media_ogg_crc(const uint8_t* data, size_t len);
+char* lw_media_format_tombstone(const uint8_t* bytes, size_t len);
+void lw_media_free_string(char* ptr);
+
 /* ── lastwave_core ─────────────────────────────────────────────────────── */
 bool lw_core_is_newer_version(const char* remote, const char* local);
 bool lw_core_digest_matches_file(const char* path, const char* digest);
 char* lw_core_scrub_privacy(const char* input);
+bool lw_core_is_stat(const char* raw);
+char* lw_core_canonical_release_type(const char* raw);
+char* lw_core_primary_artist(const char* raw);
+char* lw_core_normalized_discovery_key(const char* title, const char* artist);
+char* lw_core_generate_playlist_name(uint64_t seed);
 void lw_core_free_string(char* ptr);
 
 #ifdef __cplusplus

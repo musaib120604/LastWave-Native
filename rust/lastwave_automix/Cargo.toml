@@ -1,0 +1,9 @@
+[package]
+name = "lastwave_automix"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "lastwave_automix"
+crate-type = ["rlib", "staticlib"]

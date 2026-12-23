@@ -4,6 +4,8 @@ members = [
     "lastwave_audio",
     "decent_usb_audio",
     "lastwave_core",
+    "lastwave_automix",
+    "lastwave_media",
 ]
 
 [workspace.package]

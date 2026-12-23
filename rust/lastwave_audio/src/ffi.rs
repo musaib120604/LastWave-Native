@@ -622,3 +622,20 @@ pub unsafe extern "C" fn lw_zeroize(ptr: *mut u8, len: usize) {
         secrets::zeroize(slice::from_raw_parts_mut(ptr, len));
     }
 }
+
+// ── DspMath ──────────────────────────────────────────────────────────────────
+
+#[no_mangle]
+pub extern "C" fn lw_amplitude_to_dbfs(linear: f32) -> f32 {
+    crate::dsp_math::amplitude_to_dbfs(linear)
+}
+
+#[no_mangle]
+pub extern "C" fn lw_db_to_gain(gain_db: f64) -> f64 {
+    crate::dsp_math::db_to_gain(gain_db)
+}
+
+#[no_mangle]
+pub extern "C" fn lw_gain_to_db(gain: f64) -> f64 {
+    crate::dsp_math::gain_to_db(gain)
+}
