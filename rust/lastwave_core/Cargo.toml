@@ -1,0 +1,12 @@
+[package]
+name = "lastwave_core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "lastwave_core"
+crate-type = ["rlib", "staticlib"]
+
+[dependencies]
+lastwave_audio = { path = "../lastwave_audio" }
